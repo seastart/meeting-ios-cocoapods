@@ -603,6 +603,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// 布局水印
 @property (nonatomic, strong, nullable) SEALayoutWatermarkModel *watermark;
+/// 是否开启说话人边框高亮，默认 NO；开启后正在说话的成员所在格子画一圈绿色边框，随说话人自动切换。
+/// 所有布局（含 auto）都生效，可与语音激励格（bindSpeaker）同时使用
+@property (nonatomic, assign) BOOL speakerBorder;
 /// 布局标签
 @property (nonatomic, strong, nullable) SEALayoutLabelModel *label;
 /// 布局视图列表，即：逻辑块, 包含宫格与用户
@@ -661,6 +664,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign) NSInteger index;
 /// 是否优先绑定会议内的共享流，默认 NO
 @property (nonatomic, assign) BOOL bindShare;
+/// 是否为语音激励格，默认 NO；该格自动显示当前正在说话的成员。
+/// 只对固定布局生效（auto 下忽略）；一个布局最多一格；不能与 bindShare 标在同一格；该格无需指定成员（所在逻辑块的 userIds 可留空）
+@property (nonatomic, assign) BOOL bindSpeaker;
 /// 单元格标签
 @property (nonatomic, strong, nullable) SEALayoutLabelModel *label;
 
